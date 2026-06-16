@@ -1,0 +1,26 @@
+# Bailian/DashScope override for ProgramBench.
+#
+# Use this together with the default ProgramBench config, for example:
+#
+#   OPENAI_API_KEY=... mini-extra programbench \
+#     -c src/minisweagent/config/benchmarks/programbench.yaml \
+#     -c src/minisweagent/config/benchmarks/programbench_bailian.yaml
+#
+# The API key is intentionally not stored here. LiteLLM will read it from
+# OPENAI_API_KEY when using DashScope's OpenAI-compatible endpoint.
+
+model:
+  model_name: "qwen3.7-max"
+  litellm_model_registry: "src/minisweagent/config/benchmarks/bailian_qwen3_model_registry.json"
+  tool_names:
+    - bash
+    - read_file
+    - write_file
+    - edit_file
+    - glob
+  model_kwargs:
+    custom_llm_provider: "openai"
+    api_base: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    drop_params: true
+    temperature: 0.0
+    parallel_tool_calls: true
